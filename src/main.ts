@@ -1051,7 +1051,7 @@ const LESSON: LessonStage[] = [
   },
   {
     title: '5 · What it means for crypto',
-    body: `<p>The same math sets the cost of attacking AES. A brute-force key search over 2¹²⁸ keys needs ~2⁶⁴ Grover iterations — key length is effectively <strong>halved</strong>.</p>
+    body: `<p>The same math sets the cost of attacking AES. A brute-force key search over 2¹²⁸ keys needs ~2⁶⁴ idealized Grover oracle calls. The <strong>query exponent</strong> is halved; this is not a claim that the practical security strength is halved.</p>
 <p>But each iteration runs a full AES circuit coherently, so the real cost (≈2⁸² logical circuit layers for AES-128) is far higher. <strong>AES-256</strong> keeps a 2¹²⁸ margin and stays strong. Grover ≠ Shor: this is a quadratic dent, not an exponential break.</p>
 <p>Next, open <strong>“The Real Cost of One Oracle Call”</strong> to see iterations separated from cost-per-call, and <strong>“Assumptions &amp; Sources”</strong> for the references behind these numbers.</p>
 <p class="lesson-do">Press <em>Finish</em> to jump to Challenge mode and test yourself.</p>`,
@@ -1141,7 +1141,7 @@ const CHALLENGES: Challenge[] = [
   {
     q: 'Under idealized Grover assumptions, the effective cost of attacking AES-256 is about…',
     options: [{ label: '2^64', correct: false }, { label: '2^96', correct: false }, { label: '2^128', correct: true }],
-    explain: 'Grover halves the effective key length: 2^256 → 2^128. That remains far beyond any foreseeable capability, a reason this lab favors AES-256 for extra margin. NIST permits continued AES-128/192/256 use in current applications; NSA CNSA has a separate national-security scope.',
+    explain: 'Grover halves the idealized oracle-query exponent: 2^256 → 2^128 calls. That remains far beyond any foreseeable capability, a reason this lab favors AES-256 for extra margin. NIST permits continued AES-128/192/256 use in current applications; NSA CNSA has a separate national-security scope.',
   },
   {
     q: 'Is Shor’s algorithm a threat to AES?',
@@ -1228,16 +1228,10 @@ Circuit depth: 2^${cost.circuitDepthExponent}</div>
     { name: 'SHA3-512', bits: 512 },
   ].map(h => {
     const a = analyzeHashFunction(h.bits);
-    const halfBits = h.bits / 2;
-    let verdict: string;
-    let cls: string;
-    if (halfBits < 80) { verdict = 'BROKEN'; cls = 'broken'; }
-    else if (halfBits < 128) { verdict = 'BROKEN'; cls = 'broken'; }
-    else if (halfBits < 192) { verdict = 'ADEQUATE'; cls = 'adequate'; }
-    else { verdict = 'VERY STRONG'; cls = 'strong-hash'; }
-    // Override for well-known cases
-    if (h.name === 'SHA-384') { verdict = 'STRONG'; cls = 'strong-hash'; }
-    if (h.name === 'SHA-256' || h.name === 'SHA3-256') { verdict = 'ADEQUATE'; cls = 'adequate'; }
+    // Output-size formulas alone cannot give a protocol-level security verdict.
+    const collisionBroken = h.name === 'MD5' || h.name === 'SHA-1';
+    const verdict = collisionBroken ? 'COLLISION BROKEN' : 'ASSESS BY USE';
+    const cls = collisionBroken ? 'broken' : 'adequate';
     return `<tr>
       <td>${h.name}</td><td>${h.bits}</td>
       <td>${a.classicalPreimage}</td><td>${a.quantumPreimage}</td>
@@ -1450,16 +1444,17 @@ Source: <a href="https://arxiv.org/abs/1512.04965">Grassl et al., Applying Grove
 
       <div class="hash-table-wrap" tabindex="0" role="region" aria-label="Hash function quantum impact table (scrollable)">
         <table class="hash-table">
-          <caption class="sr-only">Hash function quantum impact analysis</caption>
+          <caption class="sr-only">Idealized generic hash query counts, not practical attack estimates</caption>
           <thead><tr>
             <th>Hash</th><th>Output Bits</th>
             <th>Classical Preimage</th><th>Quantum Preimage (Grover)</th>
-            <th>Quantum Collision (BHT)</th><th>Verdict</th>
+            <th>Quantum Collision (BHT)</th><th>Security context</th>
           </tr></thead>
           <tbody>${hashRows}</tbody>
         </table>
       </div>
-      <p class="table-note"><strong>Preimage vs collision are different stories.</strong> The Grover halving rule (2<sup>n</sup>&nbsp;&rarr;&nbsp;2<sup>n/2</sup>) is a <em>preimage</em> result. Quantum <em>collision</em> search (BHT, 2<sup>n/3</sup>) uses a different algorithm and is debated in practice — its large memory cost often makes the classical 2<sup>n/2</sup> birthday attack competitive. Don't generalize the key-halving rule to collisions.</p>
+      <p class="table-note"><strong>Name the attacker’s task.</strong> A preimage search matches a given digest; a collision search finds any two distinct inputs with one digest. The table shows generic query-count scales for idealized n-bit hashes: Grover gives about 2<sup>n/2</sup> preimage queries, while <a href="https://arxiv.org/abs/quant-ph/9705002">Brassard–Høyer–Tapp (BHT)</a> gives about 2<sup>n/3</sup> collision queries with a substantial memory requirement (displayed exponents are rounded down). These counts omit circuit depth, storage, error correction and limits on parallelism. Select the hash for the property and protocol that need protection.</p>
+      <p class="table-note">MD5 and SHA-1 have known <em>classical collision</em> attacks; their rows are generic baselines, not the best known attack costs. A collision break does not by itself recover arbitrary preimages. Sources: <a href="https://www.rfc-editor.org/rfc/rfc6151.html">RFC 6151</a> and <a href="https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html">the Google/CWI researchers’ SHA-1 collision announcement</a>. NIST’s <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">PQC FAQ</a> explains why quantum query counts alone do not determine practical security.</p>
 
       <div class="fix-box">
         <h3>The Mitigation</h3>
@@ -1549,11 +1544,12 @@ Source: <a href="https://arxiv.org/abs/1512.04965">Grassl et al., Applying Grove
         <tr><td>AES logical-qubit counts and circuit-depth (≈2^82 / 2^114 / 2^146).</td><td>Grassl, Langenberg, Roetteler &amp; Steinwandt, <em>Applying Grover’s algorithm to AES</em>, PQCrypto 2016.</td></tr>
         <tr><td>Current applications may continue AES-128/192/256; practical search cost differs from query count.</td><td><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">NIST PQC FAQ, AES key-length question.</a></td></tr>
         <tr><td>CNSA selects AES-256 for national security systems; CNSA 2.0 is NSA’s profile.</td><td><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/faq/">NSA CNSA/CSfC FAQ</a>; <a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/">NSA CNSA 2.0 announcement</a>.</td></tr>
-        <tr><td>Quantum collision search bound ≈2^(n/3) (distinct from preimage).</td><td>Brassard, Høyer &amp; Tapp (BHT), 1998.</td></tr>
+        <tr><td>Quantum collision search bound ≈2^(n/3) (distinct from preimage).</td><td><a href="https://arxiv.org/abs/quant-ph/9705002">Brassard, Høyer &amp; Tapp, Quantum Algorithm for the Collision Problem (1997 preprint; 1998 publication)</a>.</td></tr>
         <tr><td>Shor breaks RSA / ECC / Diffie-Hellman (not symmetric crypto).</td><td>Shor, <em>Polynomial-time algorithms for prime factorization and discrete logarithms</em>, 1994/1997.</td></tr>
       </tbody>
     </table>
     </details>
+    <p class="table-note">Further reading (secondary explanation): CEO Economy, <a href="https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover">AES and SHA-2, the other half of encryption</a> (10 December 2026). Primary sources above distinguish the mathematical search models from deployment guidance.</p>
   </section>
 
   <!-- Challenge mode -->

@@ -444,17 +444,18 @@ test('the hash table halves preimage bits and uses the cube root for collisions'
     expect(classical, `${name}: classical preimage`).toBe(`2^${bits}`);
     expect(quantum, `${name}: Grover halves the preimage exponent`).toBe(`2^${bits / 2}`);
     expect(collision, `${name}: BHT collision is 2^(n/3)`).toBe(`2^${Math.floor(bits / 3)}`);
-    // The verdict must follow the halved strength, not the raw output size.
-    if (bits / 2 < 128) expect(verdict, `${name}`).toBe('BROKEN');
-    else expect(['ADEQUATE', 'STRONG', 'VERY STRONG']).toContain(verdict);
+    // Query exponents are not blanket security verdicts. Legacy collision breaks
+    // are identified by algorithm, not inferred from a short output alone.
+    if (name === 'MD5' || name === 'SHA-1') expect(verdict, `${name}`).toBe('COLLISION BROKEN');
+    else expect(verdict, `${name}`).toBe('ASSESS BY USE');
   }
 
   // README: SHA-256 keeps ~128-bit preimage security against Grover.
   const sha256 = rows.find((r) => r[0] === 'SHA-256');
   expect(sha256?.[3]).toBe('2^128');
-  expect(sha256?.[5]).toBe('ADEQUATE');
-  // …and MD5's halved 64 bits is not enough.
-  expect(rows.find((r) => r[0] === 'MD5')?.[5]).toBe('BROKEN');
+  expect(sha256?.[5]).toBe('ASSESS BY USE');
+  // MD5 is collision-broken by classical cryptanalysis.
+  expect(rows.find((r) => r[0] === 'MD5')?.[5]).toBe('COLLISION BROKEN');
 });
 
 test('challenge mode marks answers right or wrong and explains either way', async ({ page }) => {
