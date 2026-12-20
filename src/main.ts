@@ -1253,7 +1253,7 @@ Circuit depth: 2^${cost.circuitDepthExponent}</div>
     </div>
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
-      <p class="cl-hero-why-text">Grover speeds up unstructured search. In an idealized model, finding an AES key or a hash <em>preimage</em> takes roughly the square root of the classical number of trials. This query count alone cannot tell us how long an attack would take. For RSA and elliptic curves, Shor’s algorithm exploits mathematical structure and poses the greater threat.</p>
+      <p class="cl-hero-why-text">Quantum computers already exist. Q-Day would require a much larger, fault-tolerant machine capable of undermining common public-key systems. Grover speeds up unstructured search. In an idealized model, finding an AES key or a hash <em>preimage</em> takes roughly the square root of the classical number of trials. This query count alone cannot tell us how long an attack would take. That distinction matters for AES and hashing even after Q-Day.</p>
     </aside>
   </header>
 
