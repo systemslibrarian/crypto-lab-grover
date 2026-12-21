@@ -96,3 +96,14 @@ For classroom use, see the [teaching guide](docs/TEACHING.md) — lesson plans (
 ## Research scope review — November 2026
 
 Brandon Langenberg, Hai Pham and Rainer Steinwandt, *Reducing the Cost of Implementing AES as a Quantum Circuit* (2019), https://eprint.iacr.org/2019/854: historical Grassl et al. construction values are retained. Depth is measured in sequential logical circuit layers; width in logical qubits. Qubit-cycle volume needs a width schedule. These are not universal lower bounds or physical runtime predictions. Source: https://eprint.iacr.org/2019/854 (resource definitions and comparison table); its newer numerical estimates were not adopted.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **AES construction reference.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES specification for the separately discussed symmetric construction.
+- **SHA-3 construction reference.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The defining SHA-3 specification for the separately discussed hash construction.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
