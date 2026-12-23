@@ -54,14 +54,6 @@ npm run test:a11y   # WCAG A/AA accessibility gate (Playwright + axe-core)
 
 The unit suite pins the classical simulation to its reference math: `θ = asin(1/√N)`, the optimal iteration count `k* = ⌊π/(4θ)⌋`, unit-norm amplitudes, the closed form `sin²((2k+1)θ)`, and the overshoot past `k*`. It also verifies the oracle + diffusion **sub-step decomposition agrees with the closed form to floating-point precision** (the oracle flips the target amplitude negative; diffusion is exactly a reflection about the mean and reproduces the state after `k+1` iterations) — the claim the UI narrates, now enforced in code rather than only in prose. The supported qubit range `n = 2..20` is a single shared contract across the README, the UI slider, and input validation.
 
-## Related Demos
-
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — the complementary quantum threat: Shor exploits the structure of factoring and discrete logarithms.
-- [crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) — harvest-now-decrypt-later and the Q-Day timeline this speedup feeds into.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the AES modes whose key sizes Grover pressures.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the hash functions whose preimage resistance Grover halves.
-- [crypto-lab-bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) — quantum key distribution, the quantum-defense side of the story.
-
 ## Learning Instrument
 
 Beyond free-play, the demo is built to teach actively:
@@ -101,9 +93,29 @@ Brandon Langenberg, Hai Pham and Rainer Steinwandt, *Reducing the Cost of Implem
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Grover search paper.** Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC ’96), pp. 212–219, 1996. [doi:10.1145/237814.237866](https://doi.org/10.1145/237814.237866). Gives an O(√N)-step quantum algorithm for finding the one record of N that has a given property, where a classical search has to examine a large fraction of the N records; it is the search that the amplitude visualizer steps through and the race panel times.
+- **Lower bound for quantum search (BBBV).** Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani. Strengths and Weaknesses of Quantum Computing. SIAM Journal on Computing 26(5):1510–1523, 1997. [doi:10.1137/S0097539796300933](https://doi.org/10.1137/S0097539796300933). Proves that, relative to a random oracle, a quantum computer cannot solve NP in time o(2^(n/2)), a bound that Grover’s algorithm meets; it is the BBBV lower bound behind the Search Space Intuition panel’s claim that generic quantum search cannot beat a square root.
+- **Optimality of Grover search and its parallel limit.** Christof Zalka. Grover’s quantum searching algorithm is optimal. Physical Review A 60(4):2746–2751, 1999. [doi:10.1103/PhysRevA.60.2746](https://doi.org/10.1103/PhysRevA.60.2746). Shows that for any number of oracle lookups up to about (π/4)√N, roughly this lab’s k*, Grover’s algorithm gives the highest possible probability of finding the target, and that quantum search cannot be parallelized better than by giving separate parts of the search space to independent quantum computers.
+- **Quantum collision search (BHT).** Gilles Brassard, Peter Høyer and Alain Tapp. Quantum cryptanalysis of hash and claw-free functions. ACM SIGACT News 28(2):14–19, 1997. [doi:10.1145/261342.261346](https://doi.org/10.1145/261342.261346). Uses Grover’s search to find a collision in any r-to-one function after about ∛(N/r) expected evaluations, with a claw-finding variant and a space-time tradeoff; it is the source of the hash table’s 2^(n/3) quantum collision column, which differs from the 2^(n/2) preimage column.
+- **Grover key search on AES: resource estimates.** Markus Grassl, Brandon Langenberg, Martin Roetteler and Rainer Steinwandt. Applying Grover’s Algorithm to AES: Quantum Resource Estimates. Post-Quantum Cryptography (PQCrypto 2016), LNCS 9606, pp. 29–43, 2016. [doi:10.1007/978-3-319-29360-8_3](https://doi.org/10.1007/978-3-319-29360-8_3). Builds quantum circuits for exhaustive key search on AES-128, AES-192 and AES-256 and counts the qubits, Clifford+T gates and circuit depth Grover’s algorithm needs for them; its estimates are the logical-qubit and circuit-depth figures in the AES cards and in The Real Cost of One Oracle Call.
+- **Later Grover oracles for AES.** Samuel Jaques, Michael Naehrig, Martin Roetteler and Fernando Virdia. Implementing Grover Oracles for Quantum Key Search on AES and LowMC. Advances in Cryptology – EUROCRYPT 2020, LNCS 12106, pp. 280–310, 2020. [doi:10.1007/978-3-030-45724-2_10](https://doi.org/10.1007/978-3-030-45724-2_10). Implements the Grover oracles for quantum key search on AES, and on the block cipher LowMC, as quantum circuits; read it beside Grassl et al., because the cost panel presents the 2016 figures as one historical construction, not as a lower bound.
 - **AES construction reference.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES specification for the separately discussed symmetric construction.
 - **SHA-3 construction reference.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The defining SHA-3 specification for the separately discussed hash construction.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
+
+<!-- END GENERATED RELATED DEMOS -->

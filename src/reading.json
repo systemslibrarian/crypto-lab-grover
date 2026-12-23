@@ -1,5 +1,52 @@
 [
   {
+    "label": "Original Grover search paper",
+    "citation": "Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC ’96), pp. 212–219, 1996.",
+    "doi": "10.1145/237814.237866",
+    "catalogId": "CL10135",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives an O(√N)-step quantum algorithm for finding the one record of N that has a given property, where a classical search has to examine a large fraction of the N records; it is the search that the amplitude visualizer steps through and the race panel times."
+  },
+  {
+    "label": "Lower bound for quantum search (BBBV)",
+    "citation": "Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani. Strengths and Weaknesses of Quantum Computing. SIAM Journal on Computing 26(5):1510–1523, 1997.",
+    "doi": "10.1137/S0097539796300933",
+    "catalogId": "ARX-quant-ph-9701001v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that, relative to a random oracle, a quantum computer cannot solve NP in time o(2^(n/2)), a bound that Grover’s algorithm meets; it is the BBBV lower bound behind the Search Space Intuition panel’s claim that generic quantum search cannot beat a square root."
+  },
+  {
+    "label": "Optimality of Grover search and its parallel limit",
+    "citation": "Christof Zalka. Grover’s quantum searching algorithm is optimal. Physical Review A 60(4):2746–2751, 1999.",
+    "doi": "10.1103/PhysRevA.60.2746",
+    "catalogId": "ARX-quant-ph-9711070v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that for any number of oracle lookups up to about (π/4)√N, roughly this lab’s k*, Grover’s algorithm gives the highest possible probability of finding the target, and that quantum search cannot be parallelized better than by giving separate parts of the search space to independent quantum computers."
+  },
+  {
+    "label": "Quantum collision search (BHT)",
+    "citation": "Gilles Brassard, Peter Høyer and Alain Tapp. Quantum cryptanalysis of hash and claw-free functions. ACM SIGACT News 28(2):14–19, 1997.",
+    "doi": "10.1145/261342.261346",
+    "checkedUtc": "2026-12-23",
+    "note": "Uses Grover’s search to find a collision in any r-to-one function after about ∛(N/r) expected evaluations, with a claw-finding variant and a space-time tradeoff; it is the source of the hash table’s 2^(n/3) quantum collision column, which differs from the 2^(n/2) preimage column."
+  },
+  {
+    "label": "Grover key search on AES: resource estimates",
+    "citation": "Markus Grassl, Brandon Langenberg, Martin Roetteler and Rainer Steinwandt. Applying Grover’s Algorithm to AES: Quantum Resource Estimates. Post-Quantum Cryptography (PQCrypto 2016), LNCS 9606, pp. 29–43, 2016.",
+    "doi": "10.1007/978-3-319-29360-8_3",
+    "catalogId": "ARX-1512.04965v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds quantum circuits for exhaustive key search on AES-128, AES-192 and AES-256 and counts the qubits, Clifford+T gates and circuit depth Grover’s algorithm needs for them; its estimates are the logical-qubit and circuit-depth figures in the AES cards and in The Real Cost of One Oracle Call."
+  },
+  {
+    "label": "Later Grover oracles for AES",
+    "citation": "Samuel Jaques, Michael Naehrig, Martin Roetteler and Fernando Virdia. Implementing Grover Oracles for Quantum Key Search on AES and LowMC. Advances in Cryptology – EUROCRYPT 2020, LNCS 12106, pp. 280–310, 2020.",
+    "doi": "10.1007/978-3-030-45724-2_10",
+    "catalogId": "CL825",
+    "checkedUtc": "2026-12-23",
+    "note": "Implements the Grover oracles for quantum key search on AES, and on the block cipher LowMC, as quantum circuits; read it beside Grassl et al., because the cost panel presents the 2016 figures as one historical construction, not as a lower bound."
+  },
+  {
     "label": "AES construction reference",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",

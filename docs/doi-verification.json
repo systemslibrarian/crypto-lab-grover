@@ -42,6 +42,99 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "catalogId": "CL10135",
+      "doi": "10.1145/237814.237866",
+      "title": "A fast quantum mechanical algorithm for database search",
+      "authors": [
+        "Lov K. Grover"
+      ],
+      "year": "1996",
+      "venue": "Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC ’96), pp. 212–219",
+      "citation": "Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC ’96), pp. 212–219, 1996.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/237814.237866"
+    },
+    {
+      "catalogId": "ARX-quant-ph-9701001v1",
+      "doi": "10.1137/S0097539796300933",
+      "title": "Strengths and Weaknesses of Quantum Computing",
+      "authors": [
+        "Charles H. Bennett",
+        "Ethan Bernstein",
+        "Gilles Brassard",
+        "Umesh V. Vazirani"
+      ],
+      "year": "1997",
+      "venue": "SIAM Journal on Computing 26(5):1510–1523",
+      "citation": "Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani. Strengths and Weaknesses of Quantum Computing. SIAM Journal on Computing 26(5):1510–1523, 1997.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539796300933",
+      "note": "The catalog row is the arXiv quant-ph/9701001 record and carries the arXiv DOI; OpenAlex resolves that DOI to this SIAM Journal on Computing article (October 1997), whose DOI is cited."
+    },
+    {
+      "catalogId": "ARX-quant-ph-9711070v2",
+      "doi": "10.1103/PhysRevA.60.2746",
+      "title": "Grover’s quantum searching algorithm is optimal",
+      "authors": [
+        "Christof Zalka"
+      ],
+      "year": "1999",
+      "venue": "Physical Review A 60(4):2746–2751",
+      "citation": "Christof Zalka. Grover’s quantum searching algorithm is optimal. Physical Review A 60(4):2746–2751, 1999.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/PhysRevA.60.2746",
+      "note": "The catalog row is the arXiv quant-ph/9711070 v2 record with no DOI; OpenAlex resolves the arXiv DOI to this Physical Review A article (October 1999), whose DOI is cited."
+    },
+    {
+      "doi": "10.1145/261342.261346",
+      "title": "Quantum cryptanalysis of hash and claw-free functions",
+      "authors": [
+        "Gilles Brassard",
+        "Peter Høyer",
+        "Alain Tapp"
+      ],
+      "year": "1997",
+      "venue": "ACM SIGACT News 28(2):14–19",
+      "citation": "Gilles Brassard, Peter Høyer and Alain Tapp. Quantum cryptanalysis of hash and claw-free functions. ACM SIGACT News 28(2):14–19, 1997.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/261342.261346",
+      "note": "Published version of the arXiv preprint quant-ph/9705002, which the catalog holds as CL19022 under its preprint title, Quantum Algorithm for the Collision Problem; no catalogId is given because the published title differs. OpenAlex resolves the arXiv DOI to the LATIN ’98 invited paper of the same title (10.1007/BFb0054319), which has no abstract there; this SIGACT News version has one, and the note was checked against it."
+    },
+    {
+      "catalogId": "ARX-1512.04965v1",
+      "doi": "10.1007/978-3-319-29360-8_3",
+      "title": "Applying Grover’s Algorithm to AES: Quantum Resource Estimates",
+      "authors": [
+        "Markus Grassl",
+        "Brandon Langenberg",
+        "Martin Roetteler",
+        "Rainer Steinwandt"
+      ],
+      "year": "2016",
+      "venue": "Post-Quantum Cryptography (PQCrypto 2016), LNCS 9606, pp. 29–43",
+      "citation": "Markus Grassl, Brandon Langenberg, Martin Roetteler and Rainer Steinwandt. Applying Grover’s Algorithm to AES: Quantum Resource Estimates. Post-Quantum Cryptography (PQCrypto 2016), LNCS 9606, pp. 29–43, 2016.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-29360-8_3",
+      "note": "The catalog row is the arXiv 1512.04965 record (2015) and carries the arXiv DOI; this is the published PQCrypto 2016 version with the same title. OpenAlex gives no volume number for it; LNCS 9606 is the volume the lab already cites. The note was checked against the abstract of the arXiv record."
+    },
+    {
+      "catalogId": "CL825",
+      "doi": "10.1007/978-3-030-45724-2_10",
+      "title": "Implementing Grover Oracles for Quantum Key Search on AES and LowMC",
+      "authors": [
+        "Samuel Jaques",
+        "Michael Naehrig",
+        "Martin Roetteler",
+        "Fernando Virdia"
+      ],
+      "year": "2020",
+      "venue": "Advances in Cryptology – EUROCRYPT 2020, LNCS 12106, pp. 280–310",
+      "citation": "Samuel Jaques, Michael Naehrig, Martin Roetteler and Fernando Virdia. Implementing Grover Oracles for Quantum Key Search on AES and LowMC. Advances in Cryptology – EUROCRYPT 2020, LNCS 12106, pp. 280–310, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-45724-2_10",
+      "note": "The catalog row gives 2019, the year of ePrint 2019/1146; OpenAlex dates the EUROCRYPT 2020 volume to May 2020, the year cited. OpenAlex has no abstract for this work, so the note says no more than the title."
     }
   ]
 }
