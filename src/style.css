@@ -38,7 +38,9 @@ html{font-size:16px;scroll-behavior:smooth;background-color:var(--bg)}
 body{font-family:system-ui,-apple-system,sans-serif;background-color:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
 
 /* ── Layout ────────────────────────────────────────────── */
-.app{max-width:1440px;margin:0 auto;padding:1rem}
+/* One content column holds #app (and its <main>) and, after it, Further reading,
+   Related demos and the verse, so all of them share the same left and right edges. */
+.page-column{max-width:1440px;margin:0 auto;padding:1rem}
 h1{font-family:var(--mono);font-size:clamp(1rem,3vw,1.5rem);text-transform:uppercase;letter-spacing:.08em;color:var(--magenta);margin-bottom:1rem;text-align:center}
 
 .panel{background-color:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.5rem}
@@ -237,10 +239,6 @@ select.btn{appearance:none;-webkit-appearance:none;background-color:var(--surfac
   background-repeat:no-repeat;background-position:right .6rem center}
 select.btn:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
 
-/* ── Footer ────────────────────────────────────────────── */
-.scripture-footer{text-align:center;padding:2rem 1rem;font-size:0.85rem;border-top:1px solid var(--border);color:var(--text-dim);margin-top:2rem}
-.scripture-footer a{color:var(--magenta)} /* UA-default link blue fails contrast on the dark bg */
-
 /* ── Screen reader only ────────────────────────────────── */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -258,7 +256,7 @@ select.btn:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
   .bar-chart{height:160px}
 }
 @media(max-width:480px){
-  .app{padding:.5rem}
+  .page-column{padding:.5rem}
   .panel{padding:.75rem}
   .bar-chart{height:120px}
 }
@@ -288,7 +286,7 @@ details summary:focus-visible{outline:2px solid var(--magenta);outline-offset:2p
   .cl-header,.theme-toggle,.skip-link,.controls .btn,.race-bar-wrap{display:none}
   .panel{break-inside:avoid;border:1px solid #999}
   body{background-color:#fff;color:#000}
-  .app{max-width:100%}
+  .page-column{max-width:100%}
 }
 
 /* ── Teaching additions ────────────────────────────────── */
@@ -401,19 +399,99 @@ details summary:focus-visible{outline:2px solid var(--magenta);outline-offset:2p
   .budget-row{flex-direction:column;align-items:flex-start;gap:.35rem}
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+/* ── Exhibit strip: one numbered cell per part of the lab ── */
+/* --strip-line is the cell boundary: --border-strong reaches 3:1 against the page
+   background (--bg) and against a cell (--surface), hovered or not; the hover tint
+   stays at 4% so the line still clears 3:1 on it. Each cell draws its own top and
+   left line; the list draws the right and bottom edge. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--surface);
   color: var(--text);
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--magenta) 4%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--magenta); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--magenta); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--magenta); }
+/* Twelve cells fit one row from about 1280px; narrower screens take two rows of six,
+   so no title is cut off at the edge of its cell. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* A strip link lands its part of the lab just under the sticky top bar. */
+#reality-panel, #insight-panel, #lesson-panel, #panel-a, #panel-b, #panel-c, #panel-signature,
+#scaling, #panel-budget, #panel-sources, #panel-challenge, #panel-glossary { scroll-margin-top: 5rem; }
+
+/* ── The end of the page: Further reading, Related demos, the verse ── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--magenta);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--magenta); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: .85rem; text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

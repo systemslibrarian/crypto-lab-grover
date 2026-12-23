@@ -9,6 +9,7 @@ import {
   type SubPhase,
 } from './grover.ts';
 import { AES_GUIDANCE, analyzeKeySize, aesQuantumCost, analyzeHashFunction } from './aes-impact.ts';
+import { mountExhibitStrip } from './exhibit-strip.ts';
 
 /* ── Helpers ───────────────────────────────────────────── */
 function $(sel: string, root: ParentNode = document): HTMLElement {
@@ -40,6 +41,7 @@ const deg = (radians: number): number => (radians * 180) / Math.PI;
 
 /* ── Render root ───────────────────────────────────────── */
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = buildHTML();
+mountExhibitStrip();
 
 /* ── State ─────────────────────────────────────────────── */
 let n = 4;
@@ -1257,6 +1259,24 @@ Circuit depth: 2^${cost.circuitDepthExponent}</div>
     </aside>
   </header>
 
+  <!-- Exhibit strip: a jump menu to every part of the lab, in page order -->
+  <nav class="exhibit-strip" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#reality-panel"><span class="exhibit-strip-num" aria-hidden="true">01</span> About This Demo</a></li>
+      <li><a class="exhibit-strip-item" href="#insight-panel"><span class="exhibit-strip-num" aria-hidden="true">02</span> What This Demonstrates</a></li>
+      <li><a class="exhibit-strip-item" href="#lesson-panel"><span class="exhibit-strip-num" aria-hidden="true">03</span> Guided Lesson</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-a"><span class="exhibit-strip-num" aria-hidden="true">04</span> Grover's Algorithm &mdash; Amplitude Amplification</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-b"><span class="exhibit-strip-num" aria-hidden="true">05</span> Classical vs Quantum Search</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-c"><span class="exhibit-strip-num" aria-hidden="true">06</span> Impact on Symmetric Cryptography</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-signature"><span class="exhibit-strip-num" aria-hidden="true">07</span> Why Grover Still Doesn't Break AES Instantly</a></li>
+      <li><a class="exhibit-strip-item" href="#scaling"><span class="exhibit-strip-num" aria-hidden="true">08</span> Search Space Intuition</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-budget"><span class="exhibit-strip-num" aria-hidden="true">09</span> The Real Cost of One Oracle Call</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-sources"><span class="exhibit-strip-num" aria-hidden="true">10</span> Assumptions &amp; Sources</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge Mode</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-glossary"><span class="exhibit-strip-num" aria-hidden="true">12</span> Glossary</a></li>
+    </ol>
+  </nav>
+
   <!-- Reality / Limits Panel -->
   <section class="reality-panel" id="reality-panel" aria-label="About this demo">
     <h2>About This Demo</h2>
@@ -1281,7 +1301,7 @@ Circuit depth: 2^${cost.circuitDepthExponent}</div>
     </div>
   </section>
 
-  <section class="insight-panel">
+  <section class="insight-panel" id="insight-panel">
     <h2>What This Demonstrates</h2>
     <p>Most explanations of Grover's algorithm focus on the headline \u221AN speedup. This demo shows the full probability oscillation: amplitude rises to a peak at k* iterations, then <em>decreases</em> if you keep going. This overshoot behavior reveals why Grover's algorithm requires precise iteration count — and why "just run more iterations" is counterproductive. It also shows why the practical cost of attacking AES is dominated by circuit depth per iteration, not the number of oracle calls alone.</p>
   </section>
@@ -1583,16 +1603,6 @@ Source: <a href="https://arxiv.org/abs/1512.04965">Grassl et al., Applying Grove
     </dl>
     </details>
   </section>
-
-  <footer class="scripture-footer">
-    <p>Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-shor/" target="_blank" rel="noopener">crypto-lab-shor</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/" target="_blank" rel="noopener">crypto-lab-harvest-vault</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" target="_blank" rel="noopener">crypto-lab-aes-modes</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/" target="_blank" rel="noopener">crypto-lab-hash-zoo</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-bb84/" target="_blank" rel="noopener">crypto-lab-bb84</a></p>
-    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-  </footer>
 </main>`;
 }
 
