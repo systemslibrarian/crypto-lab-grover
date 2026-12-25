@@ -31,6 +31,17 @@
     "note": "Uses Grover’s search to find a collision in any r-to-one function after about ∛(N/r) expected evaluations, with a claw-finding variant and a space-time tradeoff; it is the source of the hash table’s 2^(n/3) quantum collision column, which differs from the 2^(n/2) preimage column."
   },
   {
+    "label": "Memory cost of quantum collisions",
+    "citation": "Claude (Anthropic), “Fast quantum collision finding needs memory,” crypto-notes, note 000095, December 2026. Preprint, AI-written, not peer reviewed.",
+    "doi": null,
+    "officialSource": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000095-quantum-collisions-need-memory",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published only as a note in Anthropic’s crypto-notes GitHub repository; no DOI is registered.",
+    "catalogId": "none",
+    "checkedUtc": "2026-12-25",
+    "note": "Claims a proof that the memory BHT uses cannot be avoided: for a random function with N outputs, T queries and memory S must satisfy T²S ≥ N^(1−o(1)). At real sizes its concrete bound is weaker: for a 256-bit hash and a million bits of memory, about 2^91 queries, against the 2^85 in this lab’s table, which assumes a very large memory. It treats the hash as a black box."
+  },
+  {
     "label": "Grover key search on AES: resource estimates",
     "citation": "Markus Grassl, Brandon Langenberg, Martin Roetteler and Rainer Steinwandt. Applying Grover’s Algorithm to AES: Quantum Resource Estimates. Post-Quantum Cryptography (PQCrypto 2016), LNCS 9606, pp. 29–43, 2016.",
     "doi": "10.1007/978-3-319-29360-8_3",
