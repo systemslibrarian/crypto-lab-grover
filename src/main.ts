@@ -560,7 +560,7 @@ function renderMentalModels(state: GroverSubStep): void {
     },
     amplitudes: {
       label: 'Amplitudes',
-      text: `Each step the oracle flips the target amplitude negative, then diffusion reflects every amplitude about their mean. Once the target is already the tallest bar, reflecting about the mean overshoots it back downward — that is overshoot, bar by bar.`,
+      text: `Each step the oracle flips the target amplitude negative, then diffusion reflects every amplitude about their mean. This adds twice that mean to the target. Once the target amplitude is larger than all the others together, the flip makes the mean negative, so the next step lowers the target. That is overshoot, bar by bar.`,
     },
   };
 
@@ -938,15 +938,15 @@ const AES_SIGNATURE_DATA: Record<number, {
     keyBits: 128,
     classical: '2^128',
     grover: '2^64',
-    reality: 'The estimated circuit depth is about 2^82 logical layers. A query count alone cannot establish practical feasibility.',
-    explanation: `Grover's algorithm reduces brute-force search from 2^128 to ~2^64 operations under idealized assumptions.\n\nWhile this is a major theoretical improvement, it does not represent a practical near-term attack due to:\n• quantum circuit depth (~2^82 logical circuit layers per Grassl et al.)\n• oracle construction cost (each iteration runs a full AES-128 circuit coherently)\n• error correction requirements (~2,953 logical qubits needed)\n\nAES-128 is often discussed as having ~64-bit effective brute-force resistance under idealized Grover assumptions. ${AES_GUIDANCE.nist} ${AES_GUIDANCE.nsa} ${AES_GUIDANCE.lab}`,
+    reality: 'The estimated circuit depth is about 2^81 logical layers. A query count alone cannot establish practical feasibility.',
+    explanation: `Grover's algorithm reduces brute-force search from 2^128 to ~2^64 operations under idealized assumptions.\n\nWhile this is a major theoretical improvement, it does not represent a practical near-term attack due to:\n• quantum circuit depth (~2^81 logical circuit layers per Grassl et al.)\n• oracle construction cost (each iteration runs a full AES-128 circuit coherently)\n• error correction requirements (~2,953 logical qubits needed)\n\nAES-128 is often discussed as having ~64-bit effective brute-force resistance under idealized Grover assumptions. ${AES_GUIDANCE.nist} ${AES_GUIDANCE.nsa} ${AES_GUIDANCE.lab}`,
   },
   192: {
     keyBits: 192,
     classical: '2^192',
     grover: '2^96',
     reality: 'Still infeasible — 2^96 idealized operations with deep circuits per iteration.',
-    explanation: `Grover's algorithm reduces brute-force search from 2^192 to ~2^96 operations under idealized assumptions.\n\nWhile 2^96 is significantly smaller than 2^192, it remains well beyond foreseeable quantum capability due to:\n• quantum circuit depth (~2^114 logical circuit layers)\n• oracle construction cost (AES-192 circuit is deeper than AES-128)\n• error correction requirements (~4,449 logical qubits needed)\n\nAES-192 retains a strong security margin. ${AES_GUIDANCE.nist} ${AES_GUIDANCE.nsa} ${AES_GUIDANCE.lab}`,
+    explanation: `Grover's algorithm reduces brute-force search from 2^192 to ~2^96 operations under idealized assumptions.\n\nWhile 2^96 is significantly smaller than 2^192, it remains well beyond foreseeable quantum capability due to:\n• quantum circuit depth (~2^113 logical circuit layers)\n• oracle construction cost (AES-192 circuit is deeper than AES-128)\n• error correction requirements (~4,449 logical qubits needed)\n\nAES-192 retains a strong security margin. ${AES_GUIDANCE.nist} ${AES_GUIDANCE.nsa} ${AES_GUIDANCE.lab}`,
   },
   256: {
     keyBits: 256,
@@ -1056,7 +1056,7 @@ const LESSON: LessonStage[] = [
   {
     title: '5 · What it means for crypto',
     body: `<p>The same math sets the cost of attacking AES. A brute-force key search over 2¹²⁸ keys needs ~2⁶⁴ idealized Grover oracle calls. The <strong>query exponent</strong> is halved; this is not a claim that the practical security strength is halved.</p>
-<p>But each iteration runs a full AES circuit coherently, so the real cost (≈2⁸² logical circuit layers for AES-128) is far higher. <strong>AES-256</strong> keeps a 2¹²⁸ margin and stays strong. Grover ≠ Shor: this is a quadratic dent, not an exponential break.</p>
+<p>But each iteration runs a full AES circuit coherently, so the real cost (≈2⁸¹ logical circuit layers for AES-128) is far higher. <strong>AES-256</strong> keeps a 2¹²⁸ margin and stays strong. Grover ≠ Shor: this is a quadratic dent, not an exponential break.</p>
 <p>Next, open <strong>“The Real Cost of One Oracle Call”</strong> to see iterations separated from cost-per-call, and <strong>“Assumptions &amp; Sources”</strong> for the references behind these numbers.</p>
 <p class="lesson-do">Press <em>Finish</em> to jump to Challenge mode and test yourself.</p>`,
     apply: () => { renderSignatureFeature(); document.getElementById('panel-c')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
@@ -1456,7 +1456,7 @@ Grover does not see inside it.</div>
 
       <div class="insight-box">KEY INSIGHT: Under idealized assumptions, circuit depth matters more than the qubit count.
 
-AES-128 requires ~2^82 logical circuit layers \u2014 not just 2^64 oracle calls.
+AES-128 requires ~2^81 logical circuit layers \u2014 not just 2^64 oracle calls.
 Each Grover iteration requires running the entire AES circuit coherently
 inside the quantum computer. This makes Grover attacks on AES significantly
 more expensive in practice than the asymptotic 2^(n/2) figure suggests.
@@ -1564,7 +1564,7 @@ Source: <a href="https://arxiv.org/abs/1512.04965">Grassl et al., Applying Grove
       <tbody>
         <tr><td>Grover search uses ≈√N oracle queries (quadratic speedup).</td><td>Grover, <em>A fast quantum mechanical algorithm for database search</em>, STOC 1996.</td></tr>
         <tr><td>≈√N is optimal — no quantum algorithm searches unstructured data faster.</td><td>Bennett, Bernstein, Brassard &amp; Vazirani (BBBV), <em>SIAM J. Computing</em>, 1997.</td></tr>
-        <tr><td>AES logical-qubit counts and circuit-depth (≈2^82 / 2^114 / 2^146).</td><td>Grassl, Langenberg, Roetteler &amp; Steinwandt, <em>Applying Grover’s algorithm to AES</em>, PQCrypto 2016.</td></tr>
+        <tr><td>AES logical-qubit counts and circuit-depth (≈2^81 / 2^113 / 2^146).</td><td>Grassl, Langenberg, Roetteler &amp; Steinwandt, <em>Applying Grover’s algorithm to AES</em>, PQCrypto 2016.</td></tr>
         <tr><td>Current applications may continue AES-128/192/256; practical search cost differs from query count.</td><td><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">NIST PQC FAQ, AES key-length question.</a></td></tr>
         <tr><td>CNSA selects AES-256 for national security systems; CNSA 2.0 is NSA’s profile.</td><td><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/faq/">NSA CNSA/CSfC FAQ</a>; <a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/">NSA CNSA 2.0 announcement</a>.</td></tr>
         <tr><td>Quantum collision search bound ≈2^(n/3) (distinct from preimage).</td><td><a href="https://arxiv.org/abs/quant-ph/9705002">Brassard, Høyer &amp; Tapp, Quantum Algorithm for the Collision Problem (1997 preprint; 1998 publication)</a>.</td></tr>

@@ -53,12 +53,12 @@ export function analyzeKeySize(keyBits: 128 | 192 | 256): KeySizeAnalysis {
 const QUBIT_COSTS: Record<128 | 192 | 256, { logicalQubits: number; circuitDepthExponent: number; note: string }> = {
   128: {
     logicalQubits: 2953,
-    circuitDepthExponent: 82,
+    circuitDepthExponent: 81,
     note: 'Each Grover iteration requires running the entire AES-128 circuit coherently. Circuit depth makes the attack significantly more expensive than the headline 2^64 figure suggests.',
   },
   192: {
     logicalQubits: 4449,
-    circuitDepthExponent: 114,
+    circuitDepthExponent: 113,
     note: 'AES-192 requires deeper circuits per Grover iteration. Practical cost is substantially higher than 2^96 oracle calls.',
   },
   256: {

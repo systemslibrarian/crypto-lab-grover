@@ -105,5 +105,6 @@ The app surfaces these reactively; here they are for the instructor:
 The demo is exact **classical** math for an **idealized** Grover. It does **not**
 model decoherence, physical qubits, gate synthesis, error-correction overhead, or
 wall-clock attack time, and there is no real AES circuit inside the oracle. The
-cost figures are lower-bound–style estimates (Grassl et al. 2016), not attack
-forecasts. See "About This Demo" and "Assumptions & Sources" in the app.
+cost figures are estimates for one published circuit construction (Grassl et al.
+2016), not lower bounds and not attack forecasts. See "About This Demo" and
+"Assumptions & Sources" in the app.
