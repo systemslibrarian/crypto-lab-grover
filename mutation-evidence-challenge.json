@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:07:40.725Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "52aba044b604a9f416ad6b36129fe0f4b4a088babfe3aa2ef12e5c5b4e4cce44",
+  "baselineArtifactSha256": "8829f9d9500a799360ca3e721e95890c10ff04eb1331b14dbf43b62564801414",
+  "restoredArtifactSha256": "8829f9d9500a799360ca3e721e95890c10ff04eb1331b14dbf43b62564801414",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "e1f356061aa256bbde131aea5277db439d9bf12f88107125cf01821239af1363",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/best-iterations.ts",
+      "artifactSha256": "378e16f28e42b1e0e4af97c07342d895a21f85f7d4cc3aa6f9ee5e461fa604b4",
+      "failedTest": "counts a prediction only when both the number and the rate are right"
+    },
+    {
+      "name": "every search uses all the allowed iterations",
+      "file": "src/challenge/best-iterations.ts",
+      "artifactSha256": "984c53b2a8dcb544a074f3e9efb6789c1c359449f6aff6ad0bd6682e183732fa",
+      "failedTest": "reproduces every search that was worked out by hand, with measurements"
+    },
+    {
+      "name": "the search starts with twice the items",
+      "file": "src/challenge/best-iterations.ts",
+      "artifactSha256": "68316863d65c69764d0ad152213ca80fd94dfb5faf873bec9eba36caec43d89f",
+      "failedTest": "reproduces every search that was worked out by hand, with measurements"
+    },
+    {
+      "name": "the rate is the share of misses",
+      "file": "src/challenge/best-iterations.ts",
+      "artifactSha256": "1afc2eb222f25009b1053fe75a42e25ed264448a66a73254164a8e096b5a548e",
+      "failedTest": "reproduces every search that was worked out by hand, with measurements"
+    }
+  ],
+  "allKilled": true
+}

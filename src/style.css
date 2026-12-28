@@ -190,9 +190,10 @@ h1{font-family:var(--mono);font-size:clamp(1rem,3vw,1.5rem);text-transform:upper
 .fix-box p{font-family:var(--mono);font-size:.75rem;color:var(--text-dim);line-height:1.7}
 
 /* ── Expandable section ────────────────────────────────── */
-details{border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1rem}
-details summary{font-family:var(--mono);font-size:.8rem;cursor:pointer;color:var(--text-dim);text-transform:uppercase}
-details[open] summary{color:var(--magenta);margin-bottom:.75rem}
+/* The Challenge panel brings its own disclosures, so these rules leave it out. */
+details:not(:where(#challenge *)){border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1rem}
+details summary:not(:where(#challenge *)){font-family:var(--mono);font-size:.8rem;cursor:pointer;color:var(--text-dim);text-transform:uppercase}
+details[open] summary:not(:where(#challenge *)){color:var(--magenta);margin-bottom:.75rem}
 .compare-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.7rem}
 .compare-table th,.compare-table td{padding:.35rem .5rem;border-bottom:1px solid var(--border);text-align:left}
 .compare-table th{color:var(--text-dim);text-transform:uppercase;font-weight:400}
@@ -446,10 +447,11 @@ details summary:focus-visible{outline:2px solid var(--magenta);outline-offset:2p
 .exhibit-strip-item:focus-visible { outline: 2px solid var(--magenta); outline-offset: -2px; }
 .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--magenta); }
 .exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--magenta); }
-/* Twelve cells fit one row from about 1280px; narrower screens take two rows of six,
-   so no title is cut off at the edge of its cell. */
-@media (min-width: 761px) and (max-width: 1279px) {
-  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Thirteen cells take two rows of seven, so no title is cut off at the edge of its cell.
+   The last cell fills the second row. */
+@media (min-width: 761px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .exhibit-strip > ol > li:last-child:nth-child(7n + 6) { grid-column: span 2; }
 }
 @media (max-width: 760px) {
   .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -459,6 +461,49 @@ details summary:focus-visible{outline:2px solid var(--magenta);outline-offset:2p
 /* A strip link lands its part of the lab just under the sticky top bar. */
 #reality-panel, #insight-panel, #lesson-panel, #panel-a, #panel-b, #panel-c, #panel-signature,
 #scaling, #panel-budget, #panel-sources, #panel-challenge, #panel-glossary { scroll-margin-top: 5rem; }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.5rem 0 0; border: 1px solid var(--magenta); background: var(--surface); }
+.cl-hero + .challenge-callout a { color: var(--magenta); font-weight: 700; }
+#challenge {
+  --student-accent: var(--magenta);
+  --student-accent-hover: #ff66ff;
+  --student-accent-ink: var(--on-magenta);
+  --student-bg: var(--bg);
+  --student-bg-raised: #1a2436;
+  --student-surface: var(--surface);
+  --student-surface-2: #1a2436;
+  --student-surface-3: #22304a;
+  --student-border: var(--border-strong);
+  --student-border-strong: #7f9ac9;
+  --student-text: var(--text);
+  --student-text-dim: #cbd5e1;
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: #1a2436;
+  --student-ok: var(--green);
+  --student-ok-bg: #062b1c;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--gold);
+  --student-warning-bg: #2e2708;
+  --student-alarm: #ff7a99;
+  --student-alarm-bg: #3a0d1b;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
 
 /* ── The end of the page: Further reading, Related demos, the verse ── */
 #further-reading,

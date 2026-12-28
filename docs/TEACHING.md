@@ -52,6 +52,9 @@ By the end, a learner should be able to explain, without hand-waving:
    2^(n/2) headline understates real cost.
 5. **(5 min) Challenge mode** as an exit ticket.
 
+For students who know some Python, the page ends with a **Python Challenge**. It has its own
+worksheet, a worked solution and a kit for work without the page.
+
 ## Discussion questions
 
 - If Grover only needs ≈√N queries, why isn't AES-128 considered broken today?

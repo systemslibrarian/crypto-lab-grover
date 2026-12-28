@@ -48,11 +48,18 @@ npm run dev
 ### Tests
 
 ```bash
-npm test        # unit tests for the DOM-free core math (Vitest)
+npm test        # unit tests for the core math and the Challenge (Vitest), and the Python kit's tests
 npm run test:a11y   # WCAG A/AA accessibility gate (Playwright + axe-core)
 ```
 
 The unit suite pins the classical simulation to its reference math: `θ = asin(1/√N)`, the optimal iteration count `k* = ⌊π/(4θ)⌋`, unit-norm amplitudes, the closed form `sin²((2k+1)θ)`, and the overshoot past `k*`. It also verifies the oracle + diffusion **sub-step decomposition agrees with the closed form to floating-point precision** (the oracle flips the target amplitude negative; diffusion is exactly a reflection about the mean and reproduces the state after `k+1` iterations) — the claim the UI narrates, now enforced in code rather than only in prose. The supported qubit range `n = 2..20` is a single shared contract across the README, the UI slider, and input validation.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Learning Instrument
 
@@ -66,9 +73,33 @@ Beyond free-play, the demo is built to teach actively:
 - **Math layer** — the live equations (θ, sin²((2k+1)θ), k*) with the current numbers plugged in.
 - **Oracle cost budget** — separates the headline 2^(n/2) *iterations* from the cost *per* oracle call (full AES circuit), with logical-qubit and depth figures.
 - **Challenge mode** — short questions with immediate, explained feedback.
+- **Python Challenge** — students write a program that picks the number of iterations and predicts the success rate. The next section describes it.
 - **Assumptions & sources** table and a local **glossary** distinguishing nearby terms (amplitude vs probability, preimage vs collision, symmetric vs public-key).
 
 For classroom use, see the [teaching guide](docs/TEACHING.md) — lesson plans (15- and 45-minute), discussion questions, a printable worksheet, and the challenge-mode answer key.
+
+## Challenge: Best Number of Iterations?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-grover/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six searches, each with the number of qubits, the number of items and a limit on the iterations | a list of six pairs: the best number of iterations within the limit, and the success rate that the measurement then has |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then prepares each state with its own simulation, measures it 40,000 times and compares. The number must be exact, and the rate may be 0.02 off.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It turns the state by the right angle and stops at the peak or at the limit. |
+| The starter, which runs no iteration at all | none | Every search in a game allows at least one iteration, and one iteration always helps. |
+| A program that uses every allowed iteration | none | In every game at least two limits lie past the peak. |
+| A guess | practically none | The number and the rate must both be right for six searches. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula does not lose by bad luck: 0.02 is at least 8 standard deviations of the measured rate.
+
+The rules of the game are in `src/challenge/best-iterations.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `grover-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, which carries out each iteration as its two reflections. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## Sources
 

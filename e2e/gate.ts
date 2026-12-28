@@ -488,7 +488,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   }
 
   // ── The three disclosures, each of which hides a whole table ──────────────
-  const summaries = page.locator('details > summary');
+  const summaries = page.locator('main details:not(#challenge *) > summary');
   const summaryCount = await summaries.count();
   expect(summaryCount, 'the three <details> disclosures must all be present').toBe(3);
   for (let i = 0; i < summaryCount; i++) {

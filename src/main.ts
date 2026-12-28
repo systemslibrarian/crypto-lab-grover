@@ -10,6 +10,7 @@ import {
 } from './grover.ts';
 import { AES_GUIDANCE, analyzeKeySize, aesQuantumCost, analyzeHashFunction } from './aes-impact.ts';
 import { mountExhibitStrip } from './exhibit-strip.ts';
+import { mountGroverChallenge } from './student-challenge.ts';
 
 /* ── Helpers ───────────────────────────────────────────── */
 function $(sel: string, root: ParentNode = document): HTMLElement {
@@ -41,6 +42,7 @@ const deg = (radians: number): number => (radians * 180) / Math.PI;
 
 /* ── Render root ───────────────────────────────────────── */
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = buildHTML();
+mountGroverChallenge($('#challenge'));
 mountExhibitStrip();
 
 /* ── State ─────────────────────────────────────────────── */
@@ -1274,6 +1276,7 @@ Circuit depth: 2^${cost.circuitDepthExponent}</div>
       <li><a class="exhibit-strip-item" href="#panel-sources"><span class="exhibit-strip-num" aria-hidden="true">10</span> Assumptions &amp; Sources</a></li>
       <li><a class="exhibit-strip-item" href="#panel-challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge Mode</a></li>
       <li><a class="exhibit-strip-item" href="#panel-glossary"><span class="exhibit-strip-num" aria-hidden="true">12</span> Glossary</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">13</span> Python Challenge</a></li>
     </ol>
   </nav>
 
@@ -1603,6 +1606,9 @@ Source: <a href="https://arxiv.org/abs/1512.04965">Grassl et al., Applying Grove
     </dl>
     </details>
   </section>
+
+  <!-- The Python Challenge. src/student-challenge.ts fills it. -->
+  <section id="challenge"></section>
 </main>`;
 }
 

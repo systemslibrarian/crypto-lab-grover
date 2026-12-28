@@ -1,0 +1,21 @@
+{
+ "about": "Searches worked out by hand. Write x = 1/items. The sines of 3, 5, 7 and 9 times an angle are polynomials in its sine, so the chance after 1, 2, 3 or 4 iterations is x times the square of 3-4x, 5-20x+16x^2, 7-56x+112x^2-64x^3 or 9-120x+432x^2-576x^3+256x^4. The page and the kit both have to reproduce them.",
+ "games": [
+  [
+   {"qubits": 2, "items": 4, "max_iterations": 2, "best": 1, "chance": 1, "why": "One iteration: (3-1)^2/4 = 1. Two: (5-5+1)^2/4 = 1/4. Exactly certain, then worse."},
+   {"qubits": 3, "items": 8, "max_iterations": 3, "best": 2, "chance": 0.9453125, "why": "Two iterations: 2.75^2/8. Three: 1.625^2/8 = 0.3301. The peak is not certain."},
+   {"qubits": 4, "items": 16, "max_iterations": 2, "best": 2, "chance": 0.908447265625, "why": "Two iterations: 3.8125^2/16. The limit stops one iteration before the peak."},
+   {"qubits": 5, "items": 32, "max_iterations": 1, "best": 1, "chance": 0.25830078125, "why": "One iteration: 2.875^2/32."},
+   {"qubits": 6, "items": 64, "max_iterations": 2, "best": 2, "chance": 0.34389519691467285, "why": "Two iterations: 4.69140625^2/64."},
+   {"qubits": 10, "items": 1024, "max_iterations": 1, "best": 1, "chance": 0.008766189217567444, "why": "One iteration: 2.99609375^2/1024, about nine times the 1/1024 of a blind guess."}
+  ],
+  [
+   {"qubits": 4, "items": 16, "max_iterations": 4, "best": 3, "chance": 0.961318969726562, "why": "Three iterations: 3.921875^2/16. Four: 3.05078125^2/16 = 0.5817."},
+   {"qubits": 4, "items": 16, "max_iterations": 1, "best": 1, "chance": 0.47265625, "why": "One iteration: 2.75^2/16."},
+   {"qubits": 3, "items": 8, "max_iterations": 1, "best": 1, "chance": 0.78125, "why": "One iteration: 2.5^2/8."},
+   {"qubits": 5, "items": 32, "max_iterations": 2, "best": 2, "chance": 0.602424621582031, "why": "Two iterations: 4.390625^2/32."},
+   {"qubits": 2, "items": 4, "max_iterations": 1, "best": 1, "chance": 1, "why": "One iteration is enough to be certain with four items."},
+   {"qubits": 6, "items": 64, "max_iterations": 1, "best": 1, "chance": 0.134826660156250, "why": "One iteration: 2.9375^2/64."}
+  ]
+ ]
+}
