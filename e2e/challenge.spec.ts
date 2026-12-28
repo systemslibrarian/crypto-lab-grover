@@ -20,7 +20,7 @@ const LAB = {
     { body: "return [bool(scenario.info()) for _ in range(9)]", says: /at most 8 calls/ },
     { body: "return True", says: /must return a list of 6 predictions, one for each search/ },
     { body: "return [True, False]", says: /must return exactly 6 predictions, one for each search, but the list has 2/ },
-    { body: "return [3, 0.5, 3, 0.5, 3, 0.5]", says: /Item 1 of your list is not a pair/ },
+    { body: "return [3, 0.5, 3, 0.5, 3, 0.5]", says: /Item 0 of your list is not a pair/ },
   ],
 };
 
